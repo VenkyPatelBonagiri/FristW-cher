@@ -1,0 +1,77 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.4",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "📄 Neuer Steuerbescheid – Frist prüfen",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "@{outputs('ConfidenceFlag')}",
+      "wrap": true,
+      "spacing": "Small",
+      "isSubtle": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Mandant", "value": "@{body('Parse_JSON')?['mandant']}" },
+        { "title": "Steuerart", "value": "@{body('Parse_JSON')?['steuerart']} @{body('Parse_JSON')?['steuerjahr']}" },
+        { "title": "Bescheid vom", "value": "@{formatDateTime(body('Parse_JSON')?['bescheiddatum'], 'dd.MM.yyyy')}" },
+        { "title": "Einspruchsfrist", "value": "**@{formatDateTime(outputs('Deadline'), 'dd.MM.yyyy')}** (noch @{outputs('DaysLeft')} Tage)" },
+        { "title": "Betrag", "value": "@{outputs('AmountText')}" },
+        { "title": "Vorbehalt", "value": "@{if(equals(body('Parse_JSON')?['vorbehalt_der_nachpruefung'], true), 'Ja (§164 AO)', 'Nein')}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "KI-Zusammenfassung",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "@{body('Parse_JSON')?['zusammenfassung']}",
+      "wrap": true
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "newAdvisor",
+      "label": "Neu zuweisen an (nur bei 'Weiterleiten')",
+      "style": "compact",
+      "isRequired": false,
+      "choices": [
+        { "title": "Berater A", "value": "berater.a@example.com" },
+        { "title": "Berater B", "value": "berater.b@example.com" }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "✅ Übernehmen",
+      "style": "positive",
+      "data": { "action": "accept" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "↪️ Weiterleiten",
+      "data": { "action": "reassign" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "✖️ Nicht relevant",
+      "data": { "action": "irrelevant" }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "📎 Dokument öffnen",
+      "url": "@{outputs('DocumentUrl')}"
+    }
+  ]
+}

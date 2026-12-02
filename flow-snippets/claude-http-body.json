@@ -1,0 +1,32 @@
+{
+  "_comment": "HTTP action settings for Power Automate. Method: POST. URI: https://api.anthropic.com/v1/messages. Paste only the 'body' object into the Body field. Turn on Settings > Secure inputs and Secure outputs.",
+  "headers": {
+    "x-api-key": "@{variables('ApiKey')}",
+    "anthropic-version": "2023-06-01",
+    "content-type": "application/json"
+  },
+  "body": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 1024,
+    "system": "Du bist ein Assistent in einer deutschen Steuerberatungskanzlei. Du liest Steuerbescheide und extrahierst strukturierte Daten. Antworte AUSSCHLIESSLICH mit einem gültigen JSON-Objekt ohne Markdown, ohne Codeblock und ohne weiteren Text.",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "document",
+            "source": {
+              "type": "base64",
+              "media_type": "application/pdf",
+              "data": "@{items('Apply_to_each')?['contentBytes']}"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Extrahiere aus dem Dokument folgende Felder und gib sie als JSON zurück:\n{\n  \"dokumenttyp\": \"steuerbescheid\" | \"sonstiges\",\n  \"mandant\": string (Name des Steuerpflichtigen bzw. der Firma, genau wie im Dokument),\n  \"steuernummer\": string | null,\n  \"steuerart\": \"Einkommensteuer\" | \"Umsatzsteuer\" | \"Gewerbesteuer\" | \"Körperschaftsteuer\" | \"Sonstige\",\n  \"steuerjahr\": number | null,\n  \"bescheiddatum\": string im Format YYYY-MM-DD | null,\n  \"betrag\": number (Nachzahlung positiv, Erstattung negativ, 0 wenn keine) | null,\n  \"vorbehalt_der_nachpruefung\": boolean,\n  \"zusammenfassung\": string (2-3 Sätze auf Deutsch für den Steuerberater, inkl. Auffälligkeiten/Abweichungen von der Erklärung),\n  \"konfidenz\": number zwischen 0 und 1\n}\nWenn das Dokument kein Steuerbescheid ist, setze dokumenttyp auf \"sonstiges\" und die übrigen Felder soweit möglich auf null. Berechne KEINE Frist."
+          }
+        ]
+      }
+    ]
+  }
+}

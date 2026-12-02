@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "dokumenttyp": { "type": "string" },
+    "mandant": { "type": ["string", "null"] },
+    "steuernummer": { "type": ["string", "null"] },
+    "steuerart": { "type": ["string", "null"] },
+    "steuerjahr": { "type": ["integer", "null"] },
+    "bescheiddatum": { "type": ["string", "null"] },
+    "betrag": { "type": ["number", "null"] },
+    "vorbehalt_der_nachpruefung": { "type": ["boolean", "null"] },
+    "zusammenfassung": { "type": ["string", "null"] },
+    "konfidenz": { "type": ["number", "null"] }
+  },
+  "required": ["dokumenttyp", "mandant", "steuerart", "bescheiddatum", "zusammenfassung", "konfidenz"]
+}

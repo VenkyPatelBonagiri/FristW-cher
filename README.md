@@ -48,9 +48,6 @@ flowchart LR
 - AI-extracted information and calculated deadlines require human verification.
 - This prototype is not a substitute for professional legal review.
 
-## Project Status
-
-**Prototype / In Progress** — update this status to reflect the actual implementation and testing progress.
 
 ## Future Improvements
 
